@@ -1,0 +1,70 @@
+---
+title: "women"
+format: 
+  dashboard:
+    orientation: columns
+    nav-buttons:
+      - icon: github
+        href: https://github.com/alison985/women-in-tech-datasets
+    logo: images/women_logo.png
+---
+
+```{r}
+#| label: load libraries
+
+library(tidyverse)
+```
+
+```{r}
+#| label: load data
+
+df <- women %>%
+  mutate(height = round(height * 2.54, 2),
+         weight = round(weight / 2.205, 2))
+```
+
+
+# data
+## Row 1
+### height vs weight {height=70%}
+```{r}
+#| title: height vs weight
+
+df %>% 
+  ggplot(aes(height, weight))+
+  geom_point()
+```
+
+### 
+#### height density
+```{r}
+#| title: height distribution
+
+
+df %>% 
+  ggplot(aes(height))+
+  geom_density()
+```
+
+#### weight density
+```{r}
+#| title: weight distribution
+
+
+df %>% 
+  ggplot(aes(weight))+
+  geom_density()
+```
+
+## Row2
+```{r}
+#| title: BMI density
+
+
+df %>%
+  mutate(height = .01 * height,
+         bmi = weight / height^2) %>%
+  ggplot(aes(bmi))+
+  geom_density()
+```
+

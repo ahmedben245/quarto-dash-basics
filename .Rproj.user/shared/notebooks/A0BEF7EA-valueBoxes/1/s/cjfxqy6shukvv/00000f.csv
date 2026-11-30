@@ -1,0 +1,8 @@
+"0","cars |> 
+  summarise(mean(dist)) |> 
+  pull() |> ceiling()
+"
+"1","[1]"
+"1"," 43"
+"1","
+"

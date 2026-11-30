@@ -1,0 +1,56 @@
+---
+title: "valueBoxes"
+format: dashboard
+---
+
+```{r}
+# https://icons.getbootstrap.com/
+library(tidyverse)
+```
+
+# cars
+## {height=30%}
+###
+
+```{r}
+#| content: valuebox
+#| title: best distance
+#| icon: check-circle
+#| color: success
+
+cars |> filter(speed >= max(speed)*0.9) |> 
+  summarise(min(dist)) |> 
+  pull()
+```
+###
+
+```{r}
+#| content: valuebox
+#| title: worst distance
+#| icon: exclamation-circle
+#| color: danger
+
+cars |> filter(speed <= min(speed)*1.1) |> 
+  summarise(max(dist)) |> 
+  pull()
+```
+
+### 
+
+```{r}
+#| content: valuebox
+#| title: distance mean
+#| icon: info-lg
+#| color: info
+
+cars |> 
+  summarise(mean(dist)) |> 
+  pull() |> ceiling()
+```
+
+
+## {height=70%}
+```{r}
+plot(cars)
+```
+

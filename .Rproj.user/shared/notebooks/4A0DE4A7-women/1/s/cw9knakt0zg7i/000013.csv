@@ -1,0 +1,8 @@
+"0","#| title: BMI density"
+"0",""
+"0",""
+"0","df %>%"
+"0","  mutate(height = .01 * height,"
+"0","         bmi = weight / height^2) %>%"
+"0","  ggplot(aes(bmi))+"
+"0","  geom_density()"

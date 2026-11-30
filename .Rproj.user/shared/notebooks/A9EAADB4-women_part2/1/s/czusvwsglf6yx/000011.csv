@@ -1,0 +1,5 @@
+"0","#| label: load data"
+"0",""
+"0","df <- women %>%"
+"0","  mutate(height = round(height * 2.54, 2),"
+"0","         weight = round(weight / 2.205, 2))"
