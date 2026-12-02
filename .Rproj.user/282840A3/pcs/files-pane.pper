@@ -2,12 +2,12 @@
     "sortOrder": [
         {
             "columnIndex": 4,
-            "ascending": true
+            "ascending": false
         },
         {
             "columnIndex": 2,
             "ascending": true
         }
     ],
-    "path": "C:/Users/lenovo/Master EHTP/Quarto/quarto-dash-train"
+    "path": "C:/Users/lenovo/Master EHTP/Quarto/quarto-dash-train/.git"
 }
