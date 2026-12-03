@@ -1,0 +1,139 @@
+---
+title: "women"
+format: 
+  dashboard:
+    orientation: columns
+    nav-buttons:
+      - icon: github
+        href: https://github.com/ahmedben245/quarto-dash-basics
+    logo: images/women_logo.png
+---
+
+```{r}
+#| label: load_libraries
+
+library(tidyverse)
+```
+
+```{r}
+#| label: load_data
+
+df <- women %>%
+  mutate(height = round(height * 2.54, 2),
+         weight = round(weight / 2.205, 2))
+```
+
+
+# data
+## Column 1
+### height vs weight {height=70%}
+```{r}
+#| title: height vs weight
+
+df %>% 
+  ggplot(aes(height, weight))+
+  geom_point()
+```
+
+### 
+#### height density
+```{r}
+#| title: height distribution
+
+
+df %>% 
+  ggplot(aes(height))+
+  geom_density()
+```
+
+#### weight density
+```{r}
+#| title: weight distribution
+
+
+df %>% 
+  ggplot(aes(weight))+
+  geom_density()
+```
+
+## Column 2
+```{r}
+#| title: BMI density
+
+
+df_bmi <- df %>%
+  mutate(height = .01 * height,
+         bmi = weight / height^2,
+         across(c(height, bmi),
+                .fns = ~ round(., 2)))
+
+df_bmi %>%
+  ggplot(aes(bmi))+
+  geom_density()
+```
+
+# Height {orientation=rows}
+## Row 1 {height=30%}
+
+### {width=50%}
+
+```{r}
+dfh <- df_bmi %>% select(height) %>%
+  mutate(eh = ecdf(height)(height),
+         Q = if_else(between(eh, .25, .75), 2,  
+                     if_else(eh < .25, 1, 3)))
+  
+```
+
+
+```{r}
+#| content: valuebox
+#| title: "middle range of 68%"
+#| icon: bag-heart
+#| color: success
+
+# https://search.r-project.org/CRAN/refmans/flexdashboard/html/valueBox.html
+# https://icons.getbootstrap.com/icons/category/commerce/
+
+dfhs <- dfh %>% group_by(Q) %>% summarize(hmin = min(height),
+                                      hmax = max(height),
+                                  .groups = "drop")
+
+paste(dfhs %>% filter(Q == 2) %>% pull(hmin),
+      dfhs %>% filter(Q == 2) %>% pull(hmax),
+      sep = "-")
+```
+### {width=50%}
+
+```{r}
+#| content: valuebox
+#| title: "total"
+#| icon: chat-quote
+#| color: primary
+
+dfh %>% filter(Q == 2) %>% count() %>% pull()
+```
+
+
+
+## Row 2 {height=70%}
+### 
+
+```{r}
+#| title: Empirical Cumulative Density Function
+
+# https://www.geeksforgeeks.org/r-language/how-to-make-ecdf-plot-with-ggplot2-in-r/
+df_bmi %>% 
+  ggplot(aes(height))+
+  stat_ecdf()
+```
+
+###
+
+```{r}
+#| title: Density Function
+
+df_bmi %>% 
+  ggplot(aes(height))+
+  geom_density()
+```

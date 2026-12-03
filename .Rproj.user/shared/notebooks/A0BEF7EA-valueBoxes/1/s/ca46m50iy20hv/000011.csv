@@ -1,4 +1,7 @@
-"0","#| label: best_distance"
+"0","#| content: valuebox"
+"0","#| title: best distance"
+"0","#| icon: check-circle"
+"0","#| color: success"
 "0",""
 "0","cars |> filter(speed >= max(speed)*0.9) |> "
 "0","  summarise(min(dist)) |> "

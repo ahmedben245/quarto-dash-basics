@@ -5,7 +5,7 @@ format:
     orientation: columns
     nav-buttons:
       - icon: github
-        href: https://github.com/alison985/women-in-tech-datasets
+        href: https://github.com/ahmedben245/quarto-dash-basics
     logo: images/women_logo.png
 ---
 
